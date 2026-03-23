@@ -2,37 +2,32 @@
 
 ## How it works
 
-accshift detects Ubisoft accounts from the savegames and spool directories in your Ubisoft installation. It saves snapshots of each account's authentication state and swaps them when switching.
+accshift detects Ubisoft accounts from savegame directories and saves auth snapshots. Switching restores the auth state and relaunches Ubisoft Connect.
 
 ## Adding accounts
 
-Click **Add Account**. accshift:
-1. Saves the current account's auth state
-2. Kills Ubisoft Connect
-3. Clears the current session
-4. Relaunches Ubisoft Connect
-5. You log in with a different account
-6. accshift detects the new account UUID and saves its auth
+1. Click **Add Account**
+2. Ubisoft Connect closes and reopens
+3. Log in with a different account
+4. accshift detects the new account
 
-Accounts are also discovered automatically from existing savegame directories.
+Accounts with existing savegame directories are also detected automatically.
 
 ## Switching
 
-Click an account to switch. accshift:
-1. Saves the current auth snapshot
+1. Saves current auth
 2. Kills Ubisoft Connect
-3. Restores the target account's auth files
-4. Relaunches Ubisoft Connect
+3. Restores target auth
+4. Relaunches
 
 ## Labels
 
-Ubisoft accounts are identified by UUID. You can set a custom label via right-click > **Rename**.
+Accounts are identified by UUID. Right-click > **Rename** to set a custom label.
 
 ## Forgetting accounts
 
-Right-click > **Forget** removes the account from accshift. The account won't reappear on refresh even if its savegame directory still exists on disk. If you log back into that account through Ubisoft Connect, it will be re-detected.
+Right-click > **Forget** removes the account. It won't reappear on refresh even if savegame directories still exist. Logging back in through Ubisoft Connect re-detects it.
 
 ## Settings
 
-- **Ubisoft Connect path**: Auto-detected, can be overridden
-- **Show last login**: Toggle last login time display
+- **Ubisoft Connect path**: Override if auto-detection fails

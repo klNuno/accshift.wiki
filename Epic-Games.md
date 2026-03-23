@@ -2,30 +2,26 @@
 
 ## How it works
 
-accshift saves snapshots of your Epic Games Launcher authentication files. When you switch accounts, it restores the saved session and relaunches the launcher.
+accshift saves snapshots of Epic Games Launcher auth files. Switching restores the saved session and relaunches the launcher.
 
 ## Adding accounts
 
-Click **Add Account**. accshift:
-1. Kills the Epic Games Launcher
-2. Clears the current auth session
-3. Relaunches the launcher
-4. You log in normally
-5. accshift detects the new account and saves its session
+1. Click **Add Account**
+2. The launcher closes and reopens with a fresh login
+3. Log in normally
+4. accshift detects and saves the new account
 
 ## Switching
 
-Click an account to switch. accshift:
-1. Saves the current account's auth snapshot
-2. Kills the Epic Games Launcher
-3. Restores the target account's session files
-4. Relaunches the launcher
+1. Saves current session
+2. Kills the launcher
+3. Restores target session
+4. Relaunches
 
 ## Labels
 
-Epic accounts are identified by their account ID. You can set a custom label for each account via right-click > **Rename** to make them easier to identify.
+Accounts are identified by ID. Right-click > **Rename** to set a custom label.
 
 ## Settings
 
-- **Epic Games path**: Auto-detected, can be overridden
-- **Show last login**: Toggle last login time display
+- **Epic Games path**: Override if auto-detection fails

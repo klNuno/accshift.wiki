@@ -2,35 +2,24 @@
 
 ## How it works
 
-accshift stores your Roblox `.ROBLOSECURITY` cookie (encrypted with Windows DPAPI). When you switch accounts, it exchanges the cookie for a one-time authentication ticket via the Roblox API, then launches the Roblox Player through the `roblox-player:` protocol with that ticket.
+accshift stores your `.ROBLOSECURITY` cookie (encrypted with Windows DPAPI). Switching exchanges the cookie for a one-time auth ticket via the Roblox API and launches the player through `roblox-player:` protocol.
 
 ## Adding accounts
 
-Two methods:
-
-### Quick Login (recommended)
-Click **Add Account**. accshift generates a Quick Login code — enter it on roblox.com or scan the QR code. Once validated, accshift stores the account.
+### Quick Login
+Click **Add Account**. Enter the generated code on roblox.com or scan the QR code.
 
 ### Cookie paste
-In Settings > Roblox, paste your `.ROBLOSECURITY` cookie. accshift accepts multiple formats:
-- Raw cookie value
-- `.ROBLOSECURITY:"<value>"`
-- `.ROBLOSECURITY=<value>`
-- The full value with the `_|WARNING:...|_` prefix
+In Settings > Roblox, paste your `.ROBLOSECURITY` cookie. Accepts raw values, `.ROBLOSECURITY:"<value>"` format, and the full warning-prefix format.
 
 ## Switching
 
-Click an account to switch. accshift:
-1. Exchanges the stored cookie for an auth ticket (server-side, one-time use)
-2. Kills any running Roblox instance
-3. Launches the Roblox Player with the auth ticket
+1. Exchanges stored cookie for an auth ticket
+2. Kills Roblox
+3. Launches player with the ticket
 
-The cookie is also written to the Windows registry for Roblox Studio compatibility.
+Also writes the cookie to registry for Roblox Studio.
 
 ## Cookie storage
 
-Cookies are encrypted at rest using Windows DPAPI (Data Protection API). They can only be decrypted by the same Windows user account that encrypted them. accshift never stores cookies in plaintext.
-
-## Settings
-
-- **Show last login**: Toggle last login time display
+Cookies are encrypted with Windows DPAPI. Only your Windows user account can decrypt them. Never stored in plaintext.

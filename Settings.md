@@ -3,30 +3,30 @@
 ## General
 
 - **Language**: English / French
-- **Theme**: Dark, light, or custom themes
-- **UI scale**: Adjust the interface size
-- **Inactivity blur**: Auto-blur the window after a set number of seconds (works with PIN lock)
-- **PIN lock**: Optional PIN to protect the app
+- **Theme**: Dark, light, or custom
+- **UI scale**: Adjust interface size
+- **Inactivity blur**: Auto-blur after set seconds (with PIN lock)
+- **PIN lock**: Optional PIN protection
 
 ## Platform tabs
 
-Each supported platform has its own settings tab with:
-- **Show last login**: Toggle whether last login timestamps appear on account cards
-- **Path override**: Manual path to the launcher executable (if auto-detection fails)
+Each platform has its own tab with:
+- **Show last login**: Toggle timestamps on account cards
+- **Path override**: Manual launcher path if auto-detection fails
 
-### Steam-specific
-- **Shutdown mode**: Force kill (default, faster) or graceful shutdown
-- **Run as admin**: Launch Steam with elevated privileges
-- **Launch options**: Custom Steam CLI arguments
-- **API key**: Steam Web API key for ban checking and profile fetching
+### Steam
+- **Shutdown mode**: Force kill (default) or graceful
+- **Run as admin**: Elevated launch
+- **Launch options**: Custom CLI arguments
+- **API key**: For ban checking and profiles
 
-### Roblox-specific
-- **Cookie paste**: Add accounts by pasting a `.ROBLOSECURITY` cookie directly
+### Roblox
+- **Cookie paste**: Add accounts by pasting `.ROBLOSECURITY`
 
 ## Enabled platforms
 
-In the **Platforms** tab, toggle which platforms appear in the sidebar. Disabled platforms are hidden but their data is preserved.
+Toggle which platforms appear in the sidebar. Disabled platforms keep their data.
 
 ## Custom themes
 
-Themes can be imported and exported. Custom themes are stored in `%APPDATA%\com.accshift.desktop\themes\`.
+Import/export themes. Stored in `%APPDATA%\com.accshift.desktop\themes\`.
