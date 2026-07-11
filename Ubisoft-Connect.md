@@ -1,33 +1,45 @@
 # Ubisoft Connect
 
+Switch between Ubisoft accounts used in Ubisoft Connect (Assassin's Creed, Rainbow Six Siege, Far Cry, and so on).
+
+**Windows only.** No native macOS client, and the Linux client is not viable for switching. accshift does not show this platform on those OSes.
+
 ## How it works
 
-accshift detects Ubisoft accounts from savegame directories and saves auth snapshots. Switching restores the auth state and relaunches Ubisoft Connect.
+Ubisoft Connect remembers your login between launches. accshift saves that "remembered login" per account and swaps the active one on switch:
+
+1. The current login is saved as a snapshot.
+2. Ubisoft Connect is closed.
+3. The target snapshot is restored.
+4. Ubisoft Connect is relaunched and signs in as that account.
+
+accshift also detects existing accounts from the savegame folders on your PC, so accounts you have used before show up automatically.
 
 ## Adding accounts
 
-1. Click **Add Account**
-2. Ubisoft Connect closes and reopens
-3. Log in with a different account
-4. accshift detects the new account
+Two paths:
 
-Accounts with existing savegame directories are also detected automatically.
-
-## Switching
-
-1. Saves current auth
-2. Kills Ubisoft Connect
-3. Restores target auth
-4. Relaunches
+1. **Auto-detected**: accounts with savegame directories on this PC are listed automatically.
+2. **Add Account flow**: Ubisoft Connect closes and reopens on a fresh login. Sign in; accshift detects the new account.
 
 ## Labels
 
-Accounts are identified by UUID. Right-click > **Rename** to set a custom label.
+Accounts are identified by UUID internally. Right-click an account and choose **Rename** to set a human-readable label.
 
 ## Forgetting accounts
 
-Right-click > **Forget** removes the account. It won't reappear on refresh even if savegame directories still exist. Logging back in through Ubisoft Connect re-detects it.
+Right-click and choose **Forget** to remove an account from accshift. The savegame directory on disk stays put, but accshift will not re-detect it on the next refresh. Sign back in through Ubisoft Connect to bring the account back.
+
+## Windows
+
+The only supported OS. Auto-detects the launcher install path; override in Settings > Ubisoft Connect if needed.
 
 ## Settings
 
-- **Ubisoft Connect path**: Override if auto-detection fails
+- **Ubisoft Connect path**: override if auto-detection fails.
+- **Show last login**: timestamps on cards.
+
+## Troubleshooting
+
+- Switch lands on the previous account: confirm Ubisoft Connect was killed before the restore. accshift waits for the process to exit, but a hung child process can keep auth files open.
+- Account does not reappear after **Forget**: that is by design. Sign in through Ubisoft Connect to re-detect.

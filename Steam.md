@@ -1,31 +1,91 @@
 # Steam
 
+Switch between Steam accounts you have already logged into on this computer. accshift drives Steam's own remember-me feature, so you never need to type your password again once an account is captured.
+
+Supported on Windows, Linux, and macOS.
+
 ## How it works
 
-accshift reads your Steam accounts from `loginusers.vdf`. Switching modifies the auto-login user, kills Steam, and relaunches it.
+When you log into Steam with "Remember me" checked, Steam stores your credentials locally and exposes them through a file called `loginusers.vdf`. accshift reads that file to list your accounts and writes a small piece of Steam's saved settings to choose who logs in next:
+
+1. Pick a target account.
+2. accshift tells Steam "next time you start, sign in as this account".
+3. Steam is closed.
+4. Steam is reopened with your usual launch options. It signs in as the chosen account.
+
+No passwords are stored or sent anywhere by accshift; Steam's existing login system does the actual sign-in.
 
 ## Adding accounts
 
-Accounts that have logged in on this PC are detected automatically. Click **Add Account** to launch Steam with a fresh login.
+Two paths:
 
-## Switching
-
-1. Kills Steam
-2. Sets the selected account as auto-login
-3. Relaunches Steam
+1. **Auto-detected**: any account that has previously logged in on this PC is picked up automatically from `loginusers.vdf`.
+2. **Add Account flow**: kills Steam and relaunches it with a fresh login. After you sign in successfully, accshift captures the new entry from `loginusers.vdf` and links it.
 
 ## Ban checking
 
-Checks VAC and game ban status via Steam Web API. Requires a Steam Web API key (Settings > Steam). Results are cached.
+Optional. Requires a Steam Web API key set in Settings > Steam. accshift queries the API for VAC and game-ban status, caches the result, and shows a badge on the account card.
+
+The API key is encrypted at rest. Profile info (avatar, persona name) goes through the same cache.
+
+## Right-click menu
+
+Each account card has a context menu with:
+
+- **Launch online** / **Launch invisible**: switch and start Steam in the chosen persona mode.
+- **Switch & run game**: pick an installed game from a submenu; accshift switches accounts and launches the game in one step. The last game you picked per account is remembered, so the next click on this entry runs that game directly. `Clear default game` resets it.
+- **Copy**: account name, SteamID64, friend code, or profile URL to the clipboard.
+- **Open userdata folder**: opens the per-account `userdata/<id>/` directory.
+- **Clear integrated browser cache** (current account only): wipes the in-Steam web cache.
+- **Copy game settings from this account**: copies per-game settings (controller, launch options, etc.) from another account onto the currently signed-in account.
+- **Forget**: removes the account from accshift's list.
 
 ## Bulk edit
 
-Right-click for bulk operations: copy launch options between accounts.
+A bulk-edit bar lets you select several accounts and apply the same change (notes, folder assignment, etc.) at once.
+
+## Friend code, persona color labels, warnings
+
+Each account card surfaces extra metadata:
+
+- Friend code derived from the SteamID64.
+- Persona color label so duplicated personas stay distinguishable.
+- Warning icons for known issues (missing config, suspicious files, etc.).
+
+## Windows
+
+- Install path: detected from the registry (`HKCU\Software\Valve\Steam\SteamPath`) or via the default install location.
+- Auto-login storage: the same registry key Steam itself writes.
+- Process names: `steam.exe`, `steamwebhelper.exe`.
+- `Run as admin` honours the GUI toggle and the CLI `--admin` / `--no-admin` flags. Elevated launch goes through the standard UAC prompt.
+- Path override (Settings > Steam): point at a custom install directory if auto-detection fails.
+
+## Linux
+
+- Install discovery order: `$XDG_DATA_HOME/Steam`, `~/.local/share/Steam`, `~/.steam/steam`, `~/.var/app/com.valvesoftware.Steam/.local/share/Steam`, `~/.var/app/com.valvesoftware.Steam/.steam/steam`. First match with `config/loginusers.vdf` wins.
+- Flatpak Steam is supported. `registry.vdf` is preferred at the Flatpak path when present, otherwise `~/.steam/registry.vdf`.
+- Process names: `steam`, `steamwebhelper`.
+- Launches via `steam.sh` from the resolved directory, falling back to `steam` on `PATH`.
+- `Run as admin` is ignored. There is no UAC.
+- Folder picker for path overrides requires `zenity` or `kdialog` (see [Linux](Linux)).
+- Secrets (API key) live in the Secret Service via the `keyring` crate.
+
+## macOS
+
+- Install path: `~/Library/Application Support/Steam`. Override in Settings > Steam if you keep Steam elsewhere.
+- Auto-login storage: `~/Library/Application Support/Steam/registry.vdf`.
+- Process names: `steam_osx`, `Steam Helper`.
+- `Run as admin` is ignored.
+- Secrets (API key) live in the Keychain via the `keyring` crate.
 
 ## Settings
 
-- **Shutdown mode**: Force kill (default) or graceful
-- **Run as admin**: Launch Steam elevated
-- **Launch options**: Custom Steam CLI arguments
-- **Steam path**: Override if auto-detection fails
-- **API key**: For ban checking and profile info
+- **Shutdown mode**: `force` (default) or `graceful`.
+- **Run as admin**: Windows only.
+- **Launch options**: passed verbatim to Steam.
+- **Steam path**: manual override.
+- **API key**: for ban checking and profile lookups.
+
+## CLI
+
+Steam is the most heavily wired-up platform in the CLI. See [CLI](CLI) for the full flag set; the Steam-specific options are `--online`, `--invisible`, `--graceful`, `--force`, `--admin`, `--no-admin`, `--launch-options`.
