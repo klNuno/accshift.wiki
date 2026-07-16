@@ -62,10 +62,10 @@ Each account card surfaces extra metadata:
 
 ## Linux
 
-- Install discovery order: `$XDG_DATA_HOME/Steam`, `~/.local/share/Steam`, `~/.steam/steam`, `~/.var/app/com.valvesoftware.Steam/.local/share/Steam`, `~/.var/app/com.valvesoftware.Steam/.steam/steam`. First match with `config/loginusers.vdf` wins.
-- Flatpak Steam is supported. `registry.vdf` is preferred at the Flatpak path when present, otherwise `~/.steam/registry.vdf`.
+- Install discovery covers native, Flatpak and Snap layouts; first match with `config/loginusers.vdf` wins. Full order on the [Linux](Linux) page.
+- Flatpak and Snap Steam are supported. Flatpak uses `~/.var/app/com.valvesoftware.Steam/.steam/registry.vdf`; native and Snap installs use `~/.steam/registry.vdf`.
 - Process names: `steam`, `steamwebhelper`.
-- Launches via `steam.sh` from the resolved directory, falling back to `steam` on `PATH`.
+- Native installs launch via `steam.sh` from the resolved directory, falling back to `steam` on `PATH`. Flatpak launches with `flatpak run com.valvesoftware.Steam`; Snap uses the `steam` wrapper on `PATH`.
 - `Run as admin` is ignored. There is no UAC.
 - Folder picker for path overrides requires `zenity` or `kdialog` (see [Linux](Linux)).
 - Secrets (API key) live in the Secret Service via the `keyring` crate.
@@ -85,6 +85,7 @@ Each account card surfaces extra metadata:
 - **Launch options**: passed verbatim to Steam.
 - **Steam path**: manual override.
 - **API key**: for ban checking and profile lookups.
+- **CS2 stats bridge**: optional endpoint for CS2 level, XP and weekly care-package state. See [CS2 Stats Bridge](CS2-Bridge).
 
 ## CLI
 

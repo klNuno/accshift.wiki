@@ -2,7 +2,7 @@
 
 Switch between Battle.net accounts (Diablo, Overwatch, World of Warcraft, Call of Duty, anything launched through the Battle.net app).
 
-**Windows only.** The Battle.net app does not exist on Linux or macOS, so accshift does not show this platform there.
+Supported on **Windows** and **macOS**. There is no Battle.net client for Linux, so the platform does not appear there.
 
 ## How it works
 
@@ -21,7 +21,15 @@ Two paths:
 
 ## Windows
 
-The only supported OS. Auto-detects the Battle.net install; override in Settings > Battle.net if needed.
+- Config file: `%APPDATA%\Battle.net\Battle.net.config`.
+- Install auto-detected from the registry; override in Settings > Battle.net if needed.
+- Account cards show the BattleTag when Battle.net has cached it locally.
+
+## macOS
+
+- Config file: `~/Library/Application Support/Battle.net/Battle.net.config`.
+- The app is found via its bundle id (`net.battle.app`), falling back to `/Applications/Battle.net.app`. Point the path override at the `.app` if you keep it elsewhere.
+- Cards show the account email only; the BattleTag lookup relies on Windows-side caches that don't exist on macOS.
 
 ## Settings
 

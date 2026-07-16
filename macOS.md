@@ -1,10 +1,8 @@
 # macOS
 
-On macOS, accshift can switch Steam accounts only. The other launchers either do not exist on macOS or are not supported by this build.
+On macOS, accshift can switch Steam and Battle.net accounts. The other launchers either do not exist on macOS or are not supported by this build.
 
-The macOS app is in "GUI ready" status: the UI and the CLI both run, but real-world testing on Mac hardware is still going on. If something feels off, please file an issue.
-
-This page covers macOS-specific behaviour. For everything else, see the [Steam](Steam) page.
+This page covers macOS-specific Steam behaviour plus general macOS notes. Battle.net specifics (config path, app detection) are on the [Battle.net](Battle.net) page.
 
 ## Steam install path
 
@@ -21,7 +19,8 @@ Process management:
 - Executable: `steam_osx`
 - Web helper: `Steam Helper`
 
-accshift kills both processes, waits, then relaunches Steam. `--run-as-admin` has no effect on macOS.
+accshift kills both processes, waits, then relaunches Steam. The CLI `--admin`
+and `--no-admin` flags have no effect on macOS.
 
 ## Secrets
 
@@ -33,12 +32,22 @@ Steam Web API key is stored in the macOS Keychain via the `keyring` crate. Entri
 | ------------------------ | --------------------------------------------------------------------------- |
 | Config                   | `~/Library/Application Support/com.accshift.desktop/state/`                 |
 | Logs                     | `~/Library/Application Support/com.accshift.desktop/logs/`                  |
-| User settings and themes | `~/Library/Application Support/com.accshift.desktop/user/`                  |
+| User settings            | `~/Library/Application Support/com.accshift.desktop/user/`                  |
+| Custom themes            | `~/Library/Application Support/com.accshift.desktop/themes/`                |
 | Platform snapshots       | `~/Library/Application Support/com.accshift.desktop/platforms/`             |
+| Cached profile data      | `~/Library/Caches/com.accshift.desktop/platforms/`                           |
 | Migration backups        | `~/Library/Application Support/com.accshift.desktop/backups/pre-migration/` |
+
+## Installing
+
+The dmg is not signed or notarized yet. If Gatekeeper reports the app as damaged or from an unidentified developer, clear the quarantine flag once:
+
+```bash
+xattr -cr /Applications/Accshift.app
+```
 
 ## Known limitations
 
-- Steam only.
+- Steam and Battle.net only.
+- Unsigned dmg (see above).
 - No elevation. Admin-only launch options are no-op.
-- "GUI ready" status: report issues so we can flip it to "Done".

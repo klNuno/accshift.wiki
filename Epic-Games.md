@@ -13,6 +13,9 @@ The Epic Games Launcher stores your login on disk so it can sign you in automati
 3. The target snapshot is restored.
 4. The launcher is reopened and signs in as that account.
 
+The saved auth file and account-id metadata are encrypted at rest with Windows
+DPAPI and are decrypted only while staging a restore.
+
 ## Adding accounts
 
 1. Click **Add Account**.
@@ -23,10 +26,6 @@ The Epic Games Launcher stores your login on disk so it can sign you in automati
 ## Labels
 
 Accounts are identified internally by Epic account ID. Right-click an account and choose **Rename** to set a friendlier label.
-
-## Windows
-
-The only supported OS. Auto-detects the launcher install; override in Settings > Epic Games if needed.
 
 ## Settings
 

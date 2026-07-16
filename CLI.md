@@ -12,13 +12,19 @@ If you only use the desktop app, you can skip this page.
 
 ## Install
 
-The CLI binary is built alongside the desktop app by `pnpm tauri build`:
+**Windows (recommended)**: install the desktop app. The installer places `accshift.exe` next to the app and adds that folder to your user `PATH`, so `accshift` works in any terminal opened after the install. Uninstalling removes the `PATH` entry again. A standalone `accshift-cli_<version>_x64.exe` is also attached to each [release](https://github.com/klNuno/accshift/releases) if you want the CLI without the app; rename it to `accshift.exe` and put it anywhere on your `PATH`.
 
-- Windows: `target/release/accshift.exe`
-- Linux: `target/release/accshift`
-- macOS: `target/release/accshift`
+**Linux**: the deb/rpm packages install the CLI to `/usr/bin` alongside the app. A standalone `accshift-cli_<version>_linux_x86_64` binary is also attached to each release. Building from source (`pnpm tauri build`) produces `target/release/accshift`.
 
-Drop it anywhere on your `PATH`, or call it by its full path.
+**macOS**: the app bundle ships the CLI inside `Accshift.app/Contents/MacOS/accshift`. Symlink it onto your `PATH`:
+
+```bash
+ln -s "/Applications/Accshift.app/Contents/MacOS/accshift" /usr/local/bin/accshift
+```
+
+A standalone `accshift-cli_<version>_macos_aarch64` binary is also attached to each release. Building from source produces `target/release/accshift`.
+
+If the app's **Settings > General > Integrations > CLI** toggle is off, every `list`/`switch` command exits with code 7 and `cli_disabled`. Turn the toggle back on in the app to re-enable it.
 
 ## Commands
 
@@ -54,11 +60,29 @@ You can force JSON anywhere with `--json`. Errors always go to stderr, so the st
 ### JSON schema
 
 ```json
-{ "schema": "accshift.v1", "ok": true, "command": "list",
-  "data": { "platform": "steam", "accounts": [ ... ] } }
+{
+  "schema": "accshift.v1",
+  "ok": true,
+  "command": "list",
+  "data": {
+    "platform": "steam",
+    "folder": null,
+    "accounts": [],
+    "current": null
+  }
+}
+```
 
-{ "schema": "accshift.v1", "ok": false, "command": "switch",
-  "error": { "code": "lock_contended", "message": "..." } }
+```json
+{
+  "schema": "accshift.v1",
+  "ok": false,
+  "command": "switch",
+  "error": {
+    "code": "lock_contended",
+    "message": "Another accshift instance is running. Retry once it finishes, or close the GUI."
+  }
+}
 ```
 
 ## Exit codes
@@ -73,6 +97,8 @@ The CLI sets a non-zero exit code on failure so scripts can branch on it:
 | 3    | Unknown account                                                    |
 | 4    | Another accshift process is already busy (see "Concurrency" below) |
 | 5    | I/O error (paths, permissions)                                     |
+| 6    | PIN missing, unavailable, or incorrect                             |
+| 7    | CLI disabled in Settings                                           |
 
 ## Examples
 
@@ -80,7 +106,7 @@ List Steam accounts as a table:
 
 ```
 $ accshift list steam
-  ACCOUNT      PERSONA              STEAM ID
+  ACCOUNT      NAME                 STEAM ID
 * alice        Alice                76561198000000001
   bob          Bob the Builder      76561198000000002
   carol        carol_gg             76561198000000003
@@ -114,13 +140,15 @@ The CLI does not change GUI settings. For per-platform paths, API keys, or other
 
 ## Deep links (accshift://)
 
-Since 1.1.0 the desktop app also registers the `accshift://` URL scheme, which covers the same scripting use case without a terminal:
+The desktop app also registers the `accshift://` URL scheme, which covers the same scripting use case without a terminal:
 
 ```
 accshift://switch/<platform>/<account>
 ```
 
-`<account>` matches the account id first, then the username, then the display name (case-insensitive). Examples:
+`<account>` matches the account id first, then a unique username, then a unique
+display name (case-insensitive). Ambiguous labels are rejected instead of
+selecting an arbitrary account. Examples:
 
 ```
 accshift://switch/steam/76561198000000002
@@ -137,4 +165,6 @@ Differences from the CLI:
 - Can be turned off in Settings > General > Integrations.
 - Links are ignored while the app is PIN-locked.
 
-The scheme is registered by the installer, and the app re-registers it for the current user on every start (useful for portable builds).
+The installer or app bundle registers the scheme. On Windows and Linux the app
+also attempts current-user registration on startup, which covers development
+and portable builds. macOS registration comes from the bundle's `Info.plist`.

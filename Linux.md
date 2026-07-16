@@ -13,18 +13,27 @@ accshift looks for `loginusers.vdf` in this order:
 3. `~/.steam/steam` (legacy symlink)
 4. `~/.var/app/com.valvesoftware.Steam/.local/share/Steam` (Flatpak)
 5. `~/.var/app/com.valvesoftware.Steam/.steam/steam` (Flatpak legacy)
+6. `~/snap/steam/common/.local/share/Steam` (Snap)
+7. `~/snap/steam/common/.steam/steam` (Snap legacy)
 
 If your Steam lives somewhere else, set the path manually in Settings > Steam.
 
 ## Auto-login storage
 
-accshift edits `registry.vdf` under the Steam install. For Flatpak Steam it prefers `~/.var/app/com.valvesoftware.Steam/.steam/registry.vdf` when present; otherwise it falls back to `~/.steam/registry.vdf`.
+accshift uses the install selected by the discovery order above. A Flatpak
+install uses `~/.var/app/com.valvesoftware.Steam/.steam/registry.vdf`.
+Native and Snap installs use `~/.steam/registry.vdf`; accshift deliberately
+does not switch to a stale Flatpak registry merely because that file exists.
 
 ## Launching Steam
 
-accshift kills the `steam` and `steamwebhelper` processes, waits for them to exit, then launches `steam.sh` from the resolved Steam directory. If `steam.sh` is missing, it falls back to `steam` on `PATH`.
+accshift kills the `steam` and `steamwebhelper` processes and waits for them to
+exit. Native installs use `steam.sh` from the resolved directory when present,
+then fall back to `steam` on `PATH`. Flatpak uses
+`flatpak run com.valvesoftware.Steam`; Snap uses the `steam` wrapper on `PATH`.
 
-The `--run-as-admin` flag is ignored on Linux. There is no UAC. If you need root, invoke `pkexec` yourself.
+The CLI flags are `--admin` and `--no-admin`; both resolve to a no-op on Linux.
+There is no UAC. If a separate command needs root, invoke `pkexec` yourself.
 
 ## Folder picker
 
@@ -45,9 +54,10 @@ If no Secret Service daemon is running on your session, secret operations will f
 
 | Data                     | Path                                                         |
 | ------------------------ | ------------------------------------------------------------ |
-| Config                   | `~/.config/com.accshift.desktop/state/`                      |
+| Runtime config           | `~/.local/share/com.accshift.desktop/state/`                 |
 | Logs                     | `~/.config/com.accshift.desktop/logs/`                       |
-| User settings and themes | `~/.config/com.accshift.desktop/user/`                       |
+| User settings            | `~/.config/com.accshift.desktop/user/`                       |
+| Custom themes            | `~/.config/com.accshift.desktop/themes/`                     |
 | Platform snapshots       | `~/.local/share/com.accshift.desktop/platforms/`             |
 | Migration backups        | `~/.local/share/com.accshift.desktop/backups/pre-migration/` |
 
@@ -58,3 +68,4 @@ Paths follow XDG defaults and honour `$XDG_CONFIG_HOME` / `$XDG_DATA_HOME` when 
 - Steam only.
 - Folder picker requires zenity or kdialog.
 - No elevation support; admin-only launch options are silently no-op.
+- Flatpak requires the `flatpak` command; Snap requires its `steam` wrapper to be on `PATH`.

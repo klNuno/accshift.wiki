@@ -2,9 +2,9 @@
 
 If something is broken, the fastest path is:
 
-1. Open Settings > Privacy.
-2. Click **Send logs**. Add a short note if you can describe what went wrong.
-3. Copy the ticket id that appears, and paste it into a GitHub issue.
+1. Open Settings.
+2. Click **Logs** at the bottom of the sidebar.
+3. Review `app.log` or `app.previous.log`, then attach the relevant file to a GitHub issue with a short description.
 
 The logs contain only what accshift itself printed (timestamps, error messages, redacted account ids). No passwords, no full account names.
 
@@ -18,8 +18,12 @@ Steam must be fully killed before the relaunch reads the registry. accshift kill
 **"Steam installation not found".**
 Set the path override in Settings > Steam. Point at the directory that contains `config/loginusers.vdf`.
 
-**Linux Flatpak: nothing happens on switch.**
-accshift looks for `steam.sh` inside the resolved Steam directory. Flatpak's wrapper script may differ; install native Steam or set the path override to a directory that contains a working `steam.sh`.
+**Linux Flatpak or Snap: nothing happens on switch.**
+Flatpak is launched through `flatpak run com.valvesoftware.Steam`; verify that
+the `flatpak` command and app id are available. Snap is launched through the
+`steam` wrapper; verify that it is on `PATH`. The path override must still point
+to the data directory containing `config/loginusers.vdf`, not to the launcher
+executable.
 
 **Ban check returns nothing.**
 Set a Steam Web API key under Settings > Steam. Without one, ban and profile lookups are disabled.
@@ -66,6 +70,15 @@ Stdout was detected as piped or redirected. Run in a TTY for the table form, or 
 **Locked out after too many failed attempts.**
 There is a short delay between attempts on failure, not a permanent lockout. Wait a few seconds and retry. If the PIN is genuinely lost, delete the `user/` directory under the per-OS data path (see [Security](Security)) to reset it. This wipes other UI settings too.
 
+## macOS install
+
+**"Accshift is damaged and can't be opened" or unidentified-developer warning.**
+The dmg is not signed yet, so Gatekeeper quarantines it on download. Clear the flag once and reopen:
+
+```bash
+xattr -cr /Applications/Accshift.app
+```
+
 ## Linux folder picker
 
 **Path override picker does not open.**
@@ -84,4 +97,5 @@ Logs live under:
 - Linux: `~/.config/com.accshift.desktop/logs/`
 - macOS: `~/Library/Application Support/com.accshift.desktop/logs/`
 
-Use Settings > Privacy > **Send logs** to upload them and get a ticket id you can paste in a GitHub issue.
+Use the **Logs** button at the bottom of Settings to open the folder. Review the
+relevant file, then attach it manually to a GitHub issue.

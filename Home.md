@@ -1,12 +1,18 @@
 # accshift Wiki
 
-accshift is a desktop app that lets you switch between accounts on game launchers (Steam, Riot, Battle.net, Epic Games, Ubisoft Connect, Roblox, GOG Galaxy, Jagex Launcher, Discord) in one click, without typing your password every time. It runs locally on your PC and never asks for your credentials.
+accshift is a desktop app that lets you switch between accounts on game launchers (Steam, Riot, Battle.net, Epic Games, Ubisoft Connect, Roblox, GOG Galaxy, Jagex Launcher, Discord) in one click, without typing your password every time. It runs locally on your PC and does not ask for launcher passwords; Roblox also supports explicitly pasting its login cookie.
 
-Windows is the primary target. Linux and macOS support Steam; the other launchers are Windows-only because they have no usable client on those operating systems.
+This wiki documents the upcoming `1.0.0` code. The latest stable installer is
+still `0.9.0`, so some pages describe features that have not reached a stable
+release yet.
+
+Windows is the primary target. macOS supports Steam and Battle.net, Linux supports Steam; the other launchers are Windows-only because they have no usable client on those operating systems.
 
 ## First launch
 
-The first time you open accshift, a short tour walks you through the basics (adding accounts, switching, settings) and asks whether you want to share anonymous usage data. You can change every choice later in Settings > Privacy.
+The first time you open accshift, a short tour walks you through the basics
+(adding accounts, switching, settings) and asks whether you want to share
+optional usage data. You can change every choice later in Settings > Privacy.
 
 ## Pages
 
@@ -14,7 +20,7 @@ The first time you open accshift, a short tour walks you through the basics (add
 
 - [Steam](Steam): Windows, Linux, macOS
 - [Riot Games](Riot-Games): Windows
-- [Battle.net](Battle.net): Windows
+- [Battle.net](Battle.net): Windows, macOS
 - [Epic Games](Epic-Games): Windows
 - [Ubisoft Connect](Ubisoft-Connect): Windows
 - [Roblox](Roblox): Windows
@@ -24,31 +30,38 @@ The first time you open accshift, a short tour walks you through the basics (add
 
 ### Per-OS notes
 
-- [Linux](Linux): native and Flatpak Steam
-- [macOS](macOS): Steam via the App Support layout
+- [Linux](Linux): native, Flatpak and Snap Steam
+- [macOS](macOS): Steam and Battle.net
 
 ### Reference
 
 - [CLI](CLI): `accshift` command-line binary
+- [Integrations](Integrations): deep links, CLI, Stream Deck and scripts
 - [Settings](Settings): every tab and toggle
+- [CS2 Stats Bridge](CS2-Bridge): optional external endpoint contract
 - [Security & Data](Security): storage paths, encryption per OS, PIN lock
-- [Telemetry](Telemetry): what is collected, two-mode opt-in, log upload
-- [Updates](Updates): auto-updates via the Tauri updater
+- [Telemetry](Telemetry): fields, consent, retention, export and deletion
+- [Privacy Policy](Privacy-Policy): legal basis and data-subject rights
+- [Updates](Updates): signed Windows updates
 - [Troubleshooting](Troubleshooting): common errors and fixes
 
 ## At a glance
 
 | Feature         | Windows | macOS           | Linux                              |
 | --------------- | ------- | --------------- | ---------------------------------- |
-| Steam           | Yes     | Yes (GUI ready) | Yes (GUI ready, Flatpak supported) |
+| Steam           | Yes     | Yes             | Yes (native, Flatpak, Snap)        |
 | Riot Games      | Yes     | No              | No                                 |
-| Battle.net      | Yes     | No              | No                                 |
+| Battle.net      | Yes     | Yes             | No                                 |
 | Epic Games      | Yes     | No              | No                                 |
 | Ubisoft Connect | Yes     | No              | No                                 |
 | Roblox          | Yes     | No              | No                                 |
-| GOG Galaxy      | Yes     | No              | No                                 |
-| Jagex Launcher  | Yes     | No              | No                                 |
-| Discord         | Yes     | No              | No                                 |
+| GOG Galaxy      | Preview | No              | No                                 |
+| Jagex Launcher  | Preview | No              | No                                 |
+| Discord         | Preview | No              | No                                 |
 | CLI             | Yes     | Yes             | Yes                                |
 
 Run `accshift platforms` to see which platforms the current build can actually drive on your machine.
+
+`Preview` means the GUI and CLI are implemented and mechanically tested on
+Windows, but the complete sign-in flow still needs broader testing with real
+accounts.

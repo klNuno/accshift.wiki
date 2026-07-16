@@ -8,11 +8,14 @@ accshift snapshots the Galaxy session of the account you are logged into (login 
 
 ## Adding an account
 
-1. Log into GOG Galaxy with the account you want to add.
-2. Open the **GOG Galaxy** tab in accshift. The signed-in account is detected automatically and appears as a pending card.
-3. Click the card to save it. The account id and username come from the Galaxy client.
+1. Open the **GOG Galaxy** tab in accshift and click **+**.
+2. accshift snapshots the currently tracked session, closes Galaxy, clears the live session and opens the Galaxy login screen.
+3. Sign in to an account that is not already saved.
+4. Once Galaxy has written a fresh session, accshift closes it, encrypts the snapshot and lets you name the account.
 
-Repeat for every account: log out of Galaxy, log into the next account, add it.
+The GOG numeric user id is read from Galaxy's Windows registry settings. A
+different id is required for each add flow; an id that was already known does
+not count as a new login.
 
 ## Switching
 
@@ -22,5 +25,6 @@ If the session has expired server-side, Galaxy shows its login screen once; log 
 
 ## Troubleshooting
 
-- **Account not detected**: make sure Galaxy is fully signed in (not on the login screen) before opening the tab, then use the refresh button.
-- **Custom install path**: set it in Settings > GOG Galaxy if auto-detection fails.
+- **An existing login appears without a saved snapshot**: use the **+** flow to capture accounts. Merely opening the GOG tab can discover the current numeric id, but it does not turn that live session into a restorable snapshot.
+- **Login keeps waiting**: leave Galaxy open until sign-in is complete and its client configuration has been written. accshift rejects stale or empty session files.
+- **Custom install path**: set the folder containing `GalaxyClient.exe`, or the executable itself, in Settings > GOG Galaxy if auto-detection fails.

@@ -2,7 +2,7 @@
 
 Switch between Riot accounts (Valorant, League of Legends, Legends of Runeterra, anything launched through the Riot Client). No need to retype your password every time.
 
-**Windows only.** The Riot Client does not exist on Linux or macOS, so accshift does not show this platform there.
+**Windows only.** There is no Riot Client on Linux, and the macOS client stores its session differently and is not supported yet, so accshift does not show this platform there.
 
 ## How it works
 
@@ -13,7 +13,9 @@ When you tick "Stay signed in" in the Riot Client, it stores a small login file 
 3. The snapshot for the target account is restored.
 4. The Riot Client is relaunched and signs in as that account.
 
-Snapshots stay on your PC. Nothing is sent to Riot or anyone else.
+Snapshots stay on your PC and are encrypted at rest. They are not sent to the
+accshift telemetry service or any bridge; the official Riot Client still makes
+its normal network requests when accshift launches it.
 
 ## Adding accounts
 
@@ -26,10 +28,6 @@ Snapshots stay on your PC. Nothing is sent to Riot or anyone else.
 ## Recapturing a session
 
 If a snapshot stops working (expired tokens, manual sign-out, password change), sign back into that account through the Riot Client normally, then right-click the account card and choose **Capture Session**. The current session overwrites the stored snapshot.
-
-## Windows
-
-The only supported OS. Riot Client install path is auto-detected; override in Settings > Riot Games if needed.
 
 ## Settings
 

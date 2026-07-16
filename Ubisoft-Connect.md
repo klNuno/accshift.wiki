@@ -13,6 +13,9 @@ Ubisoft Connect remembers your login between launches. accshift saves that "reme
 3. The target snapshot is restored.
 4. Ubisoft Connect is relaunched and signs in as that account.
 
+The saved auth files are encrypted at rest with Windows DPAPI and are decrypted
+only while staging a restore.
+
 accshift also detects existing accounts from the savegame folders on your PC, so accounts you have used before show up automatically.
 
 ## Adding accounts
@@ -29,10 +32,6 @@ Accounts are identified by UUID internally. Right-click an account and choose **
 ## Forgetting accounts
 
 Right-click and choose **Forget** to remove an account from accshift. The savegame directory on disk stays put, but accshift will not re-detect it on the next refresh. Sign back in through Ubisoft Connect to bring the account back.
-
-## Windows
-
-The only supported OS. Auto-detects the launcher install path; override in Settings > Ubisoft Connect if needed.
 
 ## Settings
 

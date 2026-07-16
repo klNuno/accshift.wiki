@@ -1,8 +1,11 @@
 # Settings
 
-Open the gear icon in the title bar to reach Settings. The window has three core tabs (**General**, **Platforms**, **Privacy**) plus one tab per enabled platform. The round `?` button at the far right of the tab bar opens this wiki.
+Open the gear icon in the title bar to reach Settings. The sidebar has three
+core sections (**General**, **Platforms**, **Privacy**) plus one entry per
+enabled platform. **Help** at the bottom of the sidebar opens this wiki.
 
-Changes save themselves a few hundred milliseconds after you stop editing. A small toast confirms when a write goes through.
+Changes save themselves after you stop editing. Closing Settings flushes any
+pending write before the panel disappears.
 
 ## General
 
@@ -10,19 +13,20 @@ Changes save themselves a few hundred milliseconds after you stop editing. A sma
 
 - **Language**: English or French.
 - **UI zoom**: 75% to 150%. The value previews while you drag; the new zoom applies when you release the slider.
-- **Theme**: six built-in themes. Dark, Light and Midnight are opaque; Glass Dark, Glass Light and Liquid Glass are translucent and blur whatever is behind the window (Windows). Import reads a custom theme as JSON from the clipboard; Export copies the active theme to the clipboard so you can paste it into a chat or a gist.
+- **Theme**: six built-in themes. Dark, Light and Midnight are regular themes; Glass Dark, Glass Light and Liquid Glass use the Windows backdrop effect. Import reads a custom theme as JSON from the clipboard; Export copies the active theme to the clipboard.
 - **Animations**: `System` follows your OS reduced-motion preference; `On` forces animations on; `Off` disables them everywhere in the app.
-- **Background opacity**: 0% to 100% (slider). Affects the window background on translucent themes.
-- **Background blur**: 0% to 100% (slider). Blurs the desktop behind the window; low values use a light blur, 50% and above use the stronger acrylic effect. Windows only, and only visible when background opacity is below 100% or a glass theme is active.
+- **Background opacity**: 0% to 100%, shown only for regular themes. Glass themes use a fixed, tuned window fill. There is no separate blur-strength slider.
 
 ### Integrations
 
-- **Allow accshift:// links**: lets other apps trigger account switches through deep links (browser bookmarks, Stream Deck buttons, scripts). The card shows the link format: `accshift://switch/steam/<account>`. The small `?` in the card corner opens the wiki.
+- **Allow accshift:// links**: lets other apps trigger account switches through deep links (browser bookmarks, Stream Deck buttons, scripts). The link format is `accshift://switch/<platform>/<account>`, for example `accshift://switch/steam/bob` (full details on the [CLI page](CLI)). The small `?` in the card corner opens the wiki.
+- **Allow the accshift CLI**: enables `list` and `switch` in the bundled command-line program. Turning it off makes those commands return `cli_disabled` with exit code `7`.
 
 ### Account display
 
 - **Show notes under cards**: when on, notes appear under each account card. When off, notes live in the tooltip.
 - **Expanded folders**: when on, folders show their accounts as inline sections in the main view instead of collapsing into a click-through.
+- **Colored card outlines**: adds a colored border to account cards that have a custom color.
 
 ### Performance
 
@@ -35,7 +39,7 @@ Changes save themselves a few hundred milliseconds after you stop editing. A sma
 
 A search field at the top filters the list by name. Toggle each platform on or off. Disabled platforms keep their data; toggling them back on restores the tab without losing accounts.
 
-On Linux and macOS, platforms with no native client on the current OS appear greyed out with an `Unsupported on this OS` label. Only Steam is selectable.
+On Linux and macOS, platforms with no native client on the current OS appear greyed out with an `Unsupported on this OS` label. Steam is selectable on both; Battle.net is selectable on macOS.
 
 ### Startup
 
@@ -58,10 +62,12 @@ Each enabled platform gets its own tab. Common controls:
 - **Avatar cache days** / **Ban check days**: how long cached lookups stay fresh before the next background refresh. `0` disables the timer.
 - **Refresh avatars now** / **Refresh bans now**: forces a sync.
 - **Path override**: manual Steam install path.
+- **CS2 stats bridge**: enables an optional external HTTP endpoint that supplies CS2 level, XP and weekly care-package state. The bridge URL is stored in the app config; the optional Bearer token is encrypted in the OS vault. See [CS2 Stats Bridge](CS2-Bridge).
 
 #### Roblox
 
 - **Cookie paste**: add accounts by pasting `.ROBLOSECURITY`. Accepts the raw value, the `.ROBLOSECURITY:"<value>"` form, and the full warning-prefix form.
+- **Session health check**: makes a lightweight authenticated request to `users.roblox.com` and marks saved sessions that have expired. It can be disabled without removing an account.
 
 #### Riot Games, Battle.net, Epic Games, Ubisoft Connect, GOG Galaxy, Jagex Launcher, Discord
 
@@ -73,11 +79,14 @@ Each has its own path override. Riot Games requires "Stay signed in" to be check
 - **Inactivity timeout**: seconds before the window auto-blurs. `0` disables auto-blur (the PIN gate still applies if it is on).
 - **PIN lock on AFK**: enable a 4-digit PIN required to unlock after a blur.
 - **PIN code**: set or change the 4 digits when the PIN is enabled.
-- **Usage statistics (anonymous)**: the two telemetry switches. Mode A is anonymous counters; Mode B adds a local random UUID and can be erased server-side with `/forget` when you turn it off.
-- **Export my data**: visible when Mode B is on. Pulls everything the server stores about your install and copies it to the clipboard.
-- **Send my logs (anonymously)**: bundle current and previous session logs into a zip and upload them. Paths, emails and account IDs are redacted first, and the upload carries no identifier. Optional 1000-character note. Returns a ticket id copied to the clipboard.
+- **Usage statistics (anonymous)**: the two telemetry switches. Mode A avoids an install-scoped id; Mode B adds a local random UUID. Turning Mode B off stops local collection immediately and moves the old id into a machine-local deletion queue until the Worker confirms cleanup. Analytics Engine residual events expire within 90 days after a successful request.
+- **Retry deletion**: appears when a Mode B cleanup request is still pending, including after a restart. Re-enabling Mode B creates a new id without discarding the pending request.
+- **Export my data**: visible while Mode B is on or an old id is awaiting deletion. Copies the D1 records tied to every active or pending installation (`daily_pings` and `accounts_snapshot`) as JSON. High-frequency Analytics Engine events are not exportable per installation.
 
 See [Telemetry](Telemetry) for the full opt-in story.
+
+The **Logs** button at the bottom of the Settings sidebar opens the local log
+folder. Attach a reviewed file manually when reporting a bug.
 
 ## Custom themes
 
