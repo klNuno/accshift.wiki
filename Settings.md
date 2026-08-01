@@ -79,11 +79,12 @@ Each has its own path override. Riot Games requires "Stay signed in" to be check
 - **Inactivity timeout**: seconds before the window auto-blurs. `0` disables auto-blur (the PIN gate still applies if it is on).
 - **PIN lock on AFK**: enable a 4-digit PIN required to unlock after a blur.
 - **PIN code**: set or change the 4 digits when the PIN is enabled.
-- **Usage statistics (anonymous)**: the two telemetry switches. Mode A avoids an install-scoped id; Mode B adds a local random UUID. Turning Mode B off stops local collection immediately and moves the old id into a machine-local deletion queue until the Worker confirms cleanup. Analytics Engine residual events expire within 90 days after a successful request.
-- **Retry deletion**: appears when a Mode B cleanup request is still pending, including after a restart. Re-enabling Mode B creates a new id without discarding the pending request.
-- **Export my data**: visible while Mode B is on or an old id is awaiting deletion. Copies the D1 records tied to every active or pending installation (`daily_pings` and `accounts_snapshot`) as JSON. High-frequency Analytics Engine events are not exportable per installation.
+- **Usage statistics (anonymous)**: the two analytics switches, both off means nothing is ever sent again. The anonymous one avoids an install-scoped id and creates no profile; the enhanced one adds a local random UUID. Turning the enhanced switch off stops local collection immediately and moves the old id into a machine-local deletion queue until the server confirms cleanup. The profile goes at once; its events are removed by a batch job that can take up to a week.
+- **What data is sent?**: opens [docs/analytics.md](https://github.com/klNuno/accshift/blob/main/docs/analytics.md), the full field list kept next to the code.
+- **Retry deletion**: appears when a cleanup request is still pending, including after a restart. Re-enabling the enhanced switch creates a new id without discarding the pending request.
+- **Export my data**: visible while the enhanced switch is on or an old id is awaiting deletion. Copies the person properties and events tied to that installation as JSON, up to 10000 events. Anonymous-tier events carry no install id and cannot be exported per installation.
 
-See [Telemetry](Telemetry) for the full opt-in story.
+See [Anonymous analytics](Telemetry) for the whole story.
 
 The **Logs** button at the bottom of the Settings sidebar opens the local log
 folder. Attach a reviewed file manually when reporting a bug.

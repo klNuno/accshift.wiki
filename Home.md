@@ -11,8 +11,9 @@ Windows is the primary target. macOS supports Steam and Battle.net, Linux suppor
 ## First launch
 
 The first time you open accshift, a short tour walks you through the basics
-(adding accounts, switching, settings) and asks whether you want to share
-optional usage data. You can change every choice later in Settings > Privacy.
+(adding accounts, switching, settings) and asks whether you want to share the
+enhanced usage stats. Anonymous counters run once that screen is done, and
+Settings > Privacy turns everything off in one click, at any time.
 
 ## Pages
 
@@ -40,7 +41,7 @@ optional usage data. You can change every choice later in Settings > Privacy.
 - [Settings](Settings): every tab and toggle
 - [CS2 Stats Bridge](CS2-Bridge): optional external endpoint contract
 - [Security & Data](Security): storage paths, encryption per OS, PIN lock
-- [Telemetry](Telemetry): fields, consent, retention, export and deletion
+- [Anonymous analytics](Telemetry): fields, switches, retention, export and deletion
 - [Privacy Policy](Privacy-Policy): legal basis and data-subject rights
 - [Updates](Updates): signed Windows updates
 - [Troubleshooting](Troubleshooting): common errors and fixes

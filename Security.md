@@ -5,7 +5,7 @@
 - Your accounts and settings stay on your computer.
 - accshift never asks for or stores your passwords.
 - Sensitive bits (Steam Web API key, Roblox login cookie, session snapshots and optional CS2 bridge token) are encrypted using operating-system protection. Only your user account on this PC can decrypt them.
-- Outbound traffic is limited to launcher operations, optional account lookups and health checks, the optional CS2 bridge, Windows update checks, and telemetry you explicitly enable.
+- Outbound traffic is limited to launcher operations, optional account lookups and health checks, the optional CS2 bridge, Windows update checks, and anonymous usage counters you can switch off in Settings > Privacy.
 
 The rest of this page is reference detail: paths, exact backends, and what the threat model is.
 
@@ -96,10 +96,12 @@ Network operations include:
 - Roblox session health check (a lightweight authenticated ping to `users.roblox.com` to flag expired sessions).
 - A user-configured CS2 stats bridge, when enabled. It receives SteamID64 values and returns CS2 stats; see [CS2 Stats Bridge](CS2-Bridge).
 - The signed Windows auto-updater (see [Updates](Updates)).
-- Telemetry, if you opt in (see [Telemetry](Telemetry)).
-- One identifier-free onboarding-choice aggregate after you answer the consent dialog, including when you refuse both usage modes.
+- Anonymous usage counters, on after the first-launch screen and off in one
+  click in Settings > Privacy; the enhanced tier is a separate opt-in (see
+  [Anonymous analytics](Telemetry)).
+- One identifier-free onboarding-choice aggregate after you answer that screen, whichever answer you pick.
 
 Captured session files stay on disk. accshift does not send account credentials
-to its telemetry service or to a CS2 bridge. Authentication operations with an
+to its analytics service or to a CS2 bridge. Authentication operations with an
 official platform still send the required cookie or ticket to that platform
 (for example, Roblox Quick Login).
