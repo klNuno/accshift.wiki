@@ -134,6 +134,15 @@ You can have the GUI and the CLI running at the same time. To stop them from ste
 
 `--folder <name>` matches the folder name as shown in the GUI sidebar. Matching is case-insensitive and includes nested subfolders. Without the flag, all accounts are listed.
 
+## Usage statistics
+
+The CLI reads the same two switches as the app (Settings > Privacy). It reports
+one `cli_command` event per command, carrying the command name, whether it
+succeeded and a fixed error code on failure, never a platform account or an
+argument you typed. It never sends the daily ping, so a command you run five
+times counts as one person. With both switches off it starts no reporting at
+all. Details on the [Anonymous analytics](Telemetry) page.
+
 ## Settings fallback
 
 The CLI does not change GUI settings. For per-platform paths, API keys, or other options, set them once in the desktop app; the CLI picks them up automatically.

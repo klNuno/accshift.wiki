@@ -10,6 +10,7 @@
   the anonymous counters are on. That screen asks about the enhanced tier, not
   about the counters, so turning those off is a separate deliberate action.
   Said plainly: **the anonymous tier is opt-out, the enhanced tier is opt-in.**
+- The `accshift` command-line binary reads the same two switches.
 - Data goes to a Cloudflare Worker that stores nothing, which forwards to
   PostHog in the EU. Resend is used only for operational alert emails.
 
@@ -70,34 +71,119 @@ When both switches are on, events are sent once, under the enhanced identifier.
 They are not duplicated. Turning the enhanced switch off falls back to the
 anonymous identifiers.
 
+### The CLI
+
+The command-line binary reads the same two switches. It reports one event per
+command, never sends the daily ping (a command you run five times is one
+person, not five), and with both switches off it starts no reporting at all.
+
 ## What gets counted
 
-Every event carries the app version, the OS version and your locale. The server
-adds the country code, derived from your IP address without storing the
-address. Nine events, and that is the complete list:
+Nineteen events, and that is the complete list:
 
-| Event | Extra fields | Notes |
-| --- | --- | --- |
-| `ping` | none | daily active-install counter |
-| `app_launched` | launch duration | |
-| `platform_switch` | platform id, duration, success | never the account |
-| `persona_switch` | platform count, success count | never the persona name |
-| `account_added` | platform id | never the account |
-| `streamer_mode_activated` | none | streaming software was detected |
-| `deep_link_used` | none | never the link itself, it contains account ids |
-| `session_ended` | session duration | |
-| `accounts_snapshot` | platform id, account count | enhanced mode only |
+| Event                     | When                                     | Fields beyond the common ones                                 |
+| ------------------------- | ---------------------------------------- | ------------------------------------------------------------- |
+| `ping`                    | Once a day while the app runs            | `dropped_events`, only if any were                            |
+| `first_run`               | The first launch of an installation      | none                                                          |
+| `app_launched`            | Startup finished                         | `duration_ms`                                                 |
+| `platform_switch`         | You switched an account                  | `platform`, `duration_ms`, `success`, `error_code` on failure |
+| `persona_switch`          | You activated a persona                  | number of platforms, number that succeeded                    |
+| `account_add_started`     | You opened an add-account flow           | `platform`                                                    |
+| `account_add_cancelled`   | You closed one without adding an account | `platform`                                                    |
+| `account_added`           | You finished adding an account           | `platform`                                                    |
+| `operation_failed`        | A named operation failed                 | `operation`, `error_code`, `platform`                         |
+| `update_available`        | An update was found                      | `target_version`                                              |
+| `update_downloaded`       | It finished downloading                  | `target_version`                                              |
+| `update_applied`          | It was installed                         | `target_version`                                              |
+| `update_failed`           | Any of the three above failed            | `target_version`, `error_code`                                |
+| `cli_command`             | A CLI command finished                   | `command`, `success`, `error_code`                            |
+| `streamer_mode_activated` | Streamer mode auto-enabled               | none                                                          |
+| `deep_link_used`          | An `accshift://` link was opened         | none                                                          |
+| `session_ended`           | You closed the window                    | `duration_ms`                                                 |
+| `accounts_snapshot`       | Each app start, enhanced only            | `platform`, how many accounts on it                           |
+| `settings_snapshot`       | Each app start, enhanced only            | the settings listed below                                     |
+
+One more event is not in that table because it is not tied to an installation
+at all: `consent_choice`, recorded once when you answer the first-launch
+screen. It carries the answer and the app version, and lands on a single shared
+counter so the possible answers have a denominator.
+
+Every event also carries seven common fields: the app version, a fixed OS
+identifier (`windows`, `macos`, `linux`), the architecture, the OS version,
+your locale (for example `fr-FR`), whether it came from the app or the CLI, and
+the time it happened, to the second. The server adds the country code, derived
+from your IP address without storing the address.
 
 `platform` is always a fixed identifier like `steam` or `riot`, never anything
-you typed. `accounts_snapshot` is the only event that counts anything about
-your library, and only how many accounts exist per platform; the app drops it
-before upload in anonymous mode.
+you typed. So are `error_code`, `operation` and `command`: each is matched
+against a fixed list in the code, and anything unrecognised is recorded as
+`other`. That is what stops an error message, which routinely contains a file
+path with your username in it, from travelling inside one of those fields. The
+server validates every property again before forwarding it, so a property the
+code does not write cannot reach the analytics provider at all.
+
+`accounts_snapshot` counts how many accounts exist per platform and nothing
+else about your library. `settings_snapshot` reports your interface language,
+which platforms are enabled, and whether personas, the PIN lock, the CLI and
+deep links are on. No theme name, because a custom theme is one you named
+yourself. Both are enhanced-only: the app drops them before upload in anonymous
+mode.
+
+Every release up to and including `1.0.2` skipped Steam in `accounts_snapshot`,
+because the list it was built from only covered platforms whose accounts live
+in the config file. Snapshots recorded by those releases say nothing about
+Steam, in either direction.
+
+`first_run` means "first launch that knew how to report one", so on an
+installation that predates the release introducing it, it fires on the first
+launch after the update rather than on the day it was installed.
 
 This table is checked against the code on every release.
 
-Batches are sent at most once every five minutes and are held in memory only.
-Analytics is never written to your disk, so an app that never reaches the
-network simply forgets its events.
+## What the payload looks like
+
+A real batch, exactly as it leaves the machine in anonymous mode:
+
+```json
+{
+  "mode": "A",
+  "anonymous_id": "b3f1c2d4-5a6b-4c7d-8e9f-0a1b2c3d4e5f",
+  "events": [
+    {
+      "name": "ping",
+      "app_version": "1.0.2",
+      "os": "windows",
+      "arch": "x86_64",
+      "os_version": "Windows 11 Pro 26200",
+      "surface": "gui",
+      "client_ts": "2026-08-04T12:34:56Z",
+      "locale": "fr-FR"
+    },
+    {
+      "name": "platform_switch",
+      "app_version": "1.0.2",
+      "os": "windows",
+      "arch": "x86_64",
+      "os_version": "Windows 11 Pro 26200",
+      "surface": "gui",
+      "client_ts": "2026-08-04T12:36:02Z",
+      "locale": "fr-FR",
+      "platform": "steam",
+      "duration_ms": 842,
+      "success": true,
+      "count": 1
+    }
+  ]
+}
+```
+
+Batches are sent at most once every five minutes, the first about twenty
+seconds after launch, and are held in memory only. Analytics is never written
+to your disk, so an app that never reaches the network simply forgets its
+events. A batch that fails to send is kept in memory and retried, the delay
+doubling up to an hour; at most 200 events are held that way and the oldest are
+discarded past that. `ping` reports how many were lost, which is the only
+reason that count exists.
 
 ## Where the data goes
 
@@ -123,6 +209,9 @@ the buttons says so and points at Settings > Privacy for the full opt-out.
 The choice increments one aggregate counter carrying no installation
 identifier, so the project can tell whether the screen is understood. Even a
 refusal is recorded against a single shared id, never one tied to your machine.
+
+**Replay onboarding** in Settings > Privacy shows the tour and that screen
+again.
 
 ## Export my data
 
@@ -173,19 +262,29 @@ the enhanced tier. Use
 [GitHub Issues](https://github.com/klNuno/accshift/issues), without personal
 data, for anything the app cannot handle.
 
+The full legal version is on the [Privacy Policy](Privacy-Policy) page.
+
 ## Retention
 
 Events older than 12 months are deleted.
 
-Aggregated monthly counts, which contain no identifier of any kind, are kept
-beyond that so the project can see a multi-year trend.
+Once a month a handful of totals are copied to a machine the maintainer owns,
+so the project can see a multi-year trend without keeping raw events. Those
+totals contain no identifier of any kind: every value is a count, or a country,
+version or platform label, summed over a whole month. The script that does it
+is
+[`scripts/monthly-stats-snapshot.sh`](https://github.com/klNuno/accshift/blob/main/scripts/monthly-stats-snapshot.sh),
+and the five queries it runs are the whole of what is kept long term.
 
 ## Verify all of this yourself
 
 Nothing here has to be taken on trust. The code that decides what is sent is
-small and self-contained, and it is all linked from
-[docs/analytics.md](https://github.com/klNuno/accshift/blob/main/docs/analytics.md)
-in the repository.
+small and self-contained: the event list and every field are in
+`crates/accshift-core/src/telemetry/events.rs`, the payload in `client.rs`, the
+queue in `queue.rs`, the consent gate in `mod.rs`, the CLI's own reporting in
+`crates/accshift-cli/src/telemetry.rs`, and the server in `server/src/index.ts`.
+All of them are linked from
+[docs/analytics.md](https://github.com/klNuno/accshift/blob/main/docs/analytics.md).
 
 ## Disabling everything
 

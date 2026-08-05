@@ -24,8 +24,19 @@ Background refresh failures are also written to the local app log.
 
 ## Bridge contract (for server authors)
 
-For the account list, accshift sends `GET` to the configured URL, with the
-optional Bearer header. The expected `200` response is:
+accshift never asks for a whole database. It sends the SteamID64 of the Steam
+accounts present on this machine and expects only those rows back, so one
+endpoint can serve several people without any of them seeing the others.
+
+```http
+POST <configured-url>/accounts
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{"steamIds":["76561198000000000"]}
+```
+
+The expected `200` response is:
 
 ```json
 {
@@ -43,6 +54,15 @@ optional Bearer header. The expected `200` response is:
   ]
 }
 ```
+
+At most 300 ids travel per request; accshift splits larger lists into several
+calls. An empty list is a valid connection test and should answer `200` with an
+empty `accounts` array. Ids the server does not know must be left out of the
+response, not reported as an error.
+
+If `/accounts` answers `404`, `405` or `501`, accshift falls back to
+`GET <configured-url>?ids=<comma-separated ids>`, which must return the same
+payload. Rows for accounts that were not requested are discarded on arrival.
 
 Field notes:
 
@@ -81,15 +101,15 @@ The expected `200` response wraps one row:
 }
 ```
 
-If `/check` returns `404`, `405` or `501`, accshift falls back to a `GET` on
-the configured URL with `ids=<steamId>` added to the query string and reads
-the matching row from the normal `accounts` response. The single-account
-request has a 30-second timeout. Every response is capped at 1 MB, including
-chunked responses.
+Only one account per request. If `/check` returns `404`, `405` or `501`,
+accshift falls back to the read command above for that single id. The
+single-account request has a 30-second timeout. Every response is capped at
+1 MB, including chunked responses.
 
 ## Security recommendations for public servers
 
 - Serve the bridge over HTTPS only.
 - Prefer the Bearer token field over secrets embedded in the URL. Provide a way to rotate and immediately invalidate tokens.
+- Answer only for the ids the caller sent, and refuse a request that carries none. A read command that returns everything turns one leaked link into a full account list.
 - Keep the response minimal: no aliases, notes or unrelated account data, and expose no management actions beyond the optional single-account refresh.
-- Rate-limit the endpoint.
+- Rate-limit the endpoint, and refuse to refresh an account the server does not already track.

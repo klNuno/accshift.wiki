@@ -28,15 +28,15 @@ Steam Web API key is stored in the macOS Keychain via the `keyring` crate. Entri
 
 ## Data paths
 
-| Data                     | Path                                                                        |
-| ------------------------ | --------------------------------------------------------------------------- |
-| Config                   | `~/Library/Application Support/com.accshift.desktop/state/`                 |
-| Logs                     | `~/Library/Application Support/com.accshift.desktop/logs/`                  |
-| User settings            | `~/Library/Application Support/com.accshift.desktop/user/`                  |
-| Custom themes            | `~/Library/Application Support/com.accshift.desktop/themes/`                |
-| Platform snapshots       | `~/Library/Application Support/com.accshift.desktop/platforms/`             |
-| Cached profile data      | `~/Library/Caches/com.accshift.desktop/platforms/`                           |
-| Migration backups        | `~/Library/Application Support/com.accshift.desktop/backups/pre-migration/` |
+| Data                | Path                                                                        |
+| ------------------- | --------------------------------------------------------------------------- |
+| Config              | `~/Library/Application Support/com.accshift.desktop/state/`                 |
+| Logs                | `~/Library/Application Support/com.accshift.desktop/logs/`                  |
+| User settings       | `~/Library/Application Support/com.accshift.desktop/user/`                  |
+| Custom themes       | `~/Library/Application Support/com.accshift.desktop/themes/`                |
+| Platform snapshots  | `~/Library/Application Support/com.accshift.desktop/platforms/`             |
+| Cached profile data | `~/Library/Caches/com.accshift.desktop/platforms/`                          |
+| Migration backups   | `~/Library/Application Support/com.accshift.desktop/backups/pre-migration/` |
 
 ## Installing
 

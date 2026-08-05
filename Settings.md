@@ -11,7 +11,7 @@ pending write before the panel disappears.
 
 ### Appearance
 
-- **Language**: English or French.
+- **Language**: English, Spanish, French, Portuguese, Brazilian Portuguese, Russian or Simplified Chinese. The app picks one from your system locale on first launch and falls back to English. Systems that ship no CJK font get a bundled Han fallback, so Simplified Chinese renders without installing anything.
 - **UI zoom**: 75% to 150%. The value previews while you drag; the new zoom applies when you release the slider.
 - **Theme**: six built-in themes. Dark, Light and Midnight are regular themes; Glass Dark, Glass Light and Liquid Glass use the Windows backdrop effect. Import reads a custom theme as JSON from the clipboard; Export copies the active theme to the clipboard.
 - **Animations**: `System` follows your OS reduced-motion preference; `On` forces animations on; `Off` disables them everywhere in the app.
@@ -26,7 +26,7 @@ pending write before the panel disappears.
 
 - **Show notes under cards**: when on, notes appear under each account card. When off, notes live in the tooltip.
 - **Expanded folders**: when on, folders show their accounts as inline sections in the main view instead of collapsing into a click-through.
-- **Colored card outlines**: adds a colored border to account cards that have a custom color.
+- **Colored card outlines**: adds a colored border to account cards that have a custom color. Turning it off never hides a ban marker: a banned account keeps its red or yellow outline either way, and on a card that also has a custom color the marker is drawn opaque so it stays readable over the fill.
 
 ### Performance
 
@@ -75,16 +75,47 @@ Each has its own path override. Riot Games requires "Stay signed in" to be check
 
 ## Privacy
 
-- **Streamer mode**: `Auto` (default) blurs the whole app behind a "Streamer mode" overlay whenever streaming software is detected (OBS, Streamlabs, XSplit, Wirecast, Twitch Studio). Dismiss it for the session or turn it `Off` permanently from the overlay or here.
+The tab has three blocks: **Privacy**, **Security** and **Usage statistics**.
+
+### Privacy
+
 - **Inactivity timeout**: seconds before the window auto-blurs. `0` disables auto-blur (the PIN gate still applies if it is on).
+- **Streamer mode**: `Auto` (default) blurs the whole app behind a "Streamer mode" overlay whenever streaming software is detected (OBS, Streamlabs, XSplit, Wirecast, Twitch Studio). Dismiss it for the session or turn it `Off` permanently from the overlay or here.
+- **Replay onboarding**: shows the welcome tour and the usage-statistics screen again.
+
+### Security
+
 - **PIN lock on AFK**: enable a 4-digit PIN required to unlock after a blur.
 - **PIN code**: set or change the 4 digits when the PIN is enabled.
-- **Usage statistics (anonymous)**: the two analytics switches, both off means nothing is ever sent again. The anonymous one avoids an install-scoped id and creates no profile; the enhanced one adds a local random UUID. Turning the enhanced switch off stops local collection immediately and moves the old id into a machine-local deletion queue until the server confirms cleanup. The profile goes at once; its events are removed by a batch job that can take up to a week.
-- **What data is sent?**: opens [docs/analytics.md](https://github.com/klNuno/accshift/blob/main/docs/analytics.md), the full field list kept next to the code.
-- **Retry deletion**: appears when a cleanup request is still pending, including after a restart. Re-enabling the enhanced switch creates a new id without discarding the pending request.
-- **Export my data**: visible while the enhanced switch is on or an old id is awaiting deletion. Copies the person properties and events tied to that installation as JSON, up to 10000 events. Anonymous-tier events carry no install id and cannot be exported per installation.
 
-See [Anonymous analytics](Telemetry) for the whole story.
+### Usage statistics (anonymous)
+
+**What data is sent?** opens
+[docs/analytics.md](https://github.com/klNuno/accshift/blob/main/docs/analytics.md),
+the full field list kept next to the code. Two independent switches:
+
+- **Anonymous basic stats**: counters with no profile and no identifier that
+  follows you across days. On unless you turn it off; the first-launch screen
+  does not ask about this one.
+- **Enhanced stats with local UUID (opt-in)**: adds a random UUID stored on
+  your machine so repeat use and feature adoption can be measured. Off unless
+  you accepted it on first launch.
+
+Turning enhanced stats off stops local collection immediately and asks the
+server to delete everything tied to that id. If the request fails, the old id
+stays in a machine-local queue and Settings keeps two controls available, even
+after a restart:
+
+- **Retry data deletion**: repeats the request. Re-enabling enhanced stats
+  creates a new id without discarding the pending one.
+- **Export my data**: copies the events held against every active or pending
+  install id to the clipboard as JSON. Anonymous-mode events cannot be
+  exported, because there is no identifier to look them up by.
+
+Deletion of the events themselves is asynchronous: the profile goes
+immediately, the events are queued for a batch job the analytics provider runs
+off-peak, so allow up to a week. See [Anonymous analytics](Telemetry) for the whole
+story.
 
 The **Logs** button at the bottom of the Settings sidebar opens the local log
 folder. Attach a reviewed file manually when reporting a bug.

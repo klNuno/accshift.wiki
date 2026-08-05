@@ -52,14 +52,14 @@ If no Secret Service daemon is running on your session, secret operations will f
 
 ## Data paths
 
-| Data                     | Path                                                         |
-| ------------------------ | ------------------------------------------------------------ |
-| Runtime config           | `~/.local/share/com.accshift.desktop/state/`                 |
-| Logs                     | `~/.config/com.accshift.desktop/logs/`                       |
-| User settings            | `~/.config/com.accshift.desktop/user/`                       |
-| Custom themes            | `~/.config/com.accshift.desktop/themes/`                     |
-| Platform snapshots       | `~/.local/share/com.accshift.desktop/platforms/`             |
-| Migration backups        | `~/.local/share/com.accshift.desktop/backups/pre-migration/` |
+| Data               | Path                                                         |
+| ------------------ | ------------------------------------------------------------ |
+| Runtime config     | `~/.local/share/com.accshift.desktop/state/`                 |
+| Logs               | `~/.config/com.accshift.desktop/logs/`                       |
+| User settings      | `~/.config/com.accshift.desktop/user/`                       |
+| Custom themes      | `~/.config/com.accshift.desktop/themes/`                     |
+| Platform snapshots | `~/.local/share/com.accshift.desktop/platforms/`             |
+| Migration backups  | `~/.local/share/com.accshift.desktop/backups/pre-migration/` |
 
 Paths follow XDG defaults and honour `$XDG_CONFIG_HOME` / `$XDG_DATA_HOME` when set.
 

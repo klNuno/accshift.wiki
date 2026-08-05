@@ -42,7 +42,29 @@ Each account card has a context menu with:
 
 ## Bulk edit
 
-A bulk-edit bar lets you select several accounts and apply the same change (notes, folder assignment, etc.) at once.
+A bulk-edit bar lets you select several Steam accounts and apply the same
+change at once. Select by clicking cards, or press on one and drag over the
+others to paint a selection (starting on an unselected card selects, starting
+on a selected one deselects).
+
+The selection spans the whole platform, not the folder you are looking at.
+Opening a folder and using **Select all** adds its accounts to what was already
+picked at the root or in another folder instead of replacing it; **Deselect
+all** is the reset.
+
+Actions:
+
+- **Card color**: applies one color, or clears it, on every selected card.
+- **Game news popup** and **Do not disturb**: the per-account Steam settings,
+  set together. Each control has an `Unchanged` position so an action you do
+  not touch is left alone.
+- **Launch options per game**: pick an installed game and set the options once
+  for the whole selection.
+- **Copy URLs**: copies the profile URL of every selected account to the
+  clipboard.
+
+Settings that apply to the currently signed-in account warn before running,
+since applying them means writing to the live session.
 
 ## Friend code, persona color labels, warnings
 

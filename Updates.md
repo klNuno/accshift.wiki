@@ -19,6 +19,23 @@ update manually: download the new deb/rpm/AppImage or dmg from Releases and
 install it over the old one. Your data is untouched (it lives in per-user
 paths, see [Security](Security)).
 
+## winget
+
+The Windows NSIS installer is published to the Windows Package Manager. The
+manifest is submitted automatically when a release goes out, so the winget
+version follows a release by however long the `microsoft/winget-pkgs` review
+takes.
+
+```powershell
+winget install klNuno.Accshift
+winget upgrade klNuno.Accshift
+```
+
+An install made through winget still uses the in-app updater described above,
+so a version installed that way can end up ahead of what `winget upgrade`
+offers. Only the x64 NSIS installer is in the manifest; the MSI, the Linux
+packages and the macOS dmg are not.
+
 ## Manual updates
 
 Download the latest installer or bundle from the [Releases](https://github.com/klNuno/accshift/releases) page. Run it; your data stays in the per-user paths described in [Security](Security).
